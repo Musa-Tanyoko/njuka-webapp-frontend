@@ -532,6 +532,17 @@ function LobbyView({
   )
 }
 
+// ⬇️ ADDED NEW COMPONENT HERE ⬇️
+function BottomMenu({ quitGameToMenu }: { quitGameToMenu: () => void }) {
+  return (
+    <footer className="bottom-menu">
+      <button onClick={() => console.log("Settings clicked")}>Settings</button>
+      <button onClick={() => console.log("Info clicked")}>Info</button>
+      <button onClick={quitGameToMenu}>Quit</button>
+    </footer>
+  );
+}
+
 function App() {
   const [state, setState] = useState<GameState | null>(null)
   const [gameId, setGameId] = useState<string | null>(null)
@@ -892,6 +903,8 @@ function App() {
             onDraw={draw}
             loadingStates={loadingStates}
           />
+          {/* ⬇️ RENDERED NEW COMPONENT HERE ⬇️ */}
+          <BottomMenu quitGameToMenu={quitGameToMenu} />
           {state.game_over && (
             <div className="game-over">
               <div>
